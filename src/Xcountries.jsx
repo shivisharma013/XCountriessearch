@@ -26,15 +26,17 @@ export default function Xcountries() {
     }, [])
 
     const handleSearch = (e) => {
-        console.log(e.target.value)
-        setFilteredCountries(countries)
-        const filtered = countries.filter((country) => country.common.toLowerCase().includes(e.target.value.toLowerCase()));
-
-        setFilteredCountries(filtered)
-        // setCountries(filtered)
-        console.log(filtered, "filtered")
-        console.log(filteredCountries, "filtered countries")
+    const searchTerm = e.target.value.toLowerCase();
+    if (searchTerm === "") {
+        setFilteredCountries([]);
+    } else {
+        const filtered = countries.filter((country) =>
+            country.common.toLowerCase().includes(searchTerm)
+        );
+        setFilteredCountries(filtered);
     }
+};
+
 
     return (
 
